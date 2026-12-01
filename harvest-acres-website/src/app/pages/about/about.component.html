@@ -13,12 +13,18 @@
         width="480"
         height="480"
       />
+      @if (teamOnly) {
+        <h1 class="ab-title font-display">Our Team</h1>
+      } @else {
       <p class="ab-eyebrow">Our Story</p>
       <h1 class="ab-title font-display">About Harvest Acres</h1>
       <p class="ab-lead">
         Building excellence through quality, integrity, and innovation since 1985.
       </p>
+      }
     </header>
+
+    @if (!teamOnly) {
 
     <!-- Company Overview -->
     <section class="ab-section" aria-labelledby="ab-overview-heading">
@@ -76,6 +82,8 @@
         </article>
       </div>
     </section>
+
+    }
 
     <!-- Leadership Team -->
     <section class="ab-section" id="team" aria-labelledby="ab-leadership-heading">
@@ -151,8 +159,27 @@
           </div>
         </article>
       </div>
+      <div class="ab-team-grid">
+        @for (manager of managers; track manager.title) {
+          <article class="ab-card ab-team-card ab-reveal">
+            <div class="ab-team-card-body">
+              <div class="ab-team-avatar" aria-hidden="true">
+                <lucide-icon [name]="manager.icon" class="ab-team-avatar-icon"></lucide-icon>
+              </div>
+              @if (manager.name) {
+                <h3 class="ab-leader-name">{{ manager.name }}</h3>
+                <p class="ab-leader-role">{{ manager.title }}</p>
+              } @else {
+                <h3 class="ab-leader-role">{{ manager.title }}</h3>
+              }
+              <p class="ab-team-bio">{{ manager.bio }}</p>
+            </div>
+          </article>
+        }
+      </div>
     </section>
 
+    @if (!teamOnly) {
     <!-- Core Values -->
     <section class="ab-section" aria-labelledby="ab-values-heading">
       <div class="ab-section-head ab-reveal">
@@ -205,6 +232,7 @@
       </a>
       <a routerLink="/governance" class="ab-cta-link">View Corporate Governance</a>
     </section>
+    }
 
   </div>
 </div>

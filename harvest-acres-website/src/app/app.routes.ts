@@ -18,5 +18,6 @@ export const routes: Routes = [
   { path: 'contact', component: ContactComponent },
   { path: 'governance', component: GovernanceComponent },
   { path: 'corporate-governance', redirectTo: 'governance', pathMatch: 'full' },
-  { path: 'our-team', redirectTo: 'about', pathMatch: 'full' },
+  { path: 'team', component: AboutComponent, data: { teamOnly: true }, title: 'Our Team | Harvest Acres' },
+  { path: 'our-team', redirectTo: 'team', pathMatch: 'full' },
 ];

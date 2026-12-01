@@ -1,5 +1,11 @@
-import { Component, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import {
+  Component,
+  ElementRef,
+  AfterViewInit,
+  OnDestroy,
+  inject,
+} from '@angular/core';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 
 interface CoreValue {
@@ -58,6 +64,31 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
     photo: '/Images/general-manager.png',
     photoAlt: 'Mr F. Chidawanyika, General Manager',
   };
+
+  readonly teamOnly =
+    inject(ActivatedRoute, { optional: true })?.snapshot.data['teamOnly'] ===
+    true;
+
+  readonly managers = [
+    {
+      name: 'Tsitsi Rubvuta',
+      title: 'Production Manager',
+      icon: 'factory',
+      bio: 'Oversees beverage production and helps maintain consistent quality across every batch.',
+    },
+    {
+      name: 'Mitchell Muguti',
+      title: 'Supply Chain Manager',
+      icon: 'shopping-cart',
+      bio: 'Coordinates sourcing, inventory, and distribution so ingredients and finished products move on schedule.',
+    },
+    {
+      name: 'Rugare Rutani',
+      title: 'Sales & Marketing Manager',
+      icon: 'megaphone',
+      bio: 'Builds customer and retail relationships and leads campaigns that promote Harvest Acres products.',
+    },
+  ];
 
   readonly coreValues: CoreValue[] = [
     {
@@ -119,7 +150,7 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
     );
 
     this.el.nativeElement

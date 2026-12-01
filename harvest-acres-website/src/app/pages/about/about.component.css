@@ -385,6 +385,7 @@
 
 .ab-team-grid {
   display: grid;
+  margin-top: 1rem;
   gap: 1rem;
   grid-template-columns: 1fr;
 }
@@ -397,7 +398,7 @@
 
 @media (min-width: 1024px) {
   .ab-team-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -446,13 +447,6 @@
   width: 1.35rem;
   height: 1.35rem;
   color: #16a34a;
-}
-
-.ab-team-role {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ha-heading);
-  margin: 0 0 0.35rem;
 }
 
 .ab-team-focus {
