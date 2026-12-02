@@ -34,24 +34,17 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private observer?: IntersectionObserver;
   private statsObserver?: IntersectionObserver;
   readonly heroSlides = [
-    {
-      src: '/Images/cordial-lineup-transparent.png',
-      alt: 'Four Harvest Acres 2L cordials in grape, lemon and lime, peach and granadilla, and pineapple',
-      width: 1672,
-      height: 941,
-    },
-    {
-      src: '/Images/tamba-captain-pine.jpg',
-      alt: 'Tamba Captain Pine pineapple drink served with fresh pineapple and ice',
-      width: 1122,
-      height: 1402,
-    },
-    {
-      src: '/Images/cordials-family-breakfast.png',
-      alt: 'A family sharing breakfast with four Harvest Acres cordials',
-      width: 1254,
-      height: 1254,
-    },
+    { image: 'poolside', label: 'The Harvest Acres range', alt: 'Tamba drinks and concentrated syrups together by the pool', width: 1100, height: 637 },
+    { image: 'syrups', label: 'Four concentrated syrups', alt: 'Grape, lemon and lime, peach and granadilla, and pineapple syrups', width: 1100, height: 619 },
+    { image: 'characters', label: 'Meet the Tamba characters', alt: 'Tamba fruit characters together on a tropical beach', width: 1080, height: 521 },
+    { image: 'tamba-gogo-grape', label: 'Tamba Gogo Grape', alt: 'A Tamba Gogo Grape bottle surrounded by grapes and ice', width: 672, height: 840 },
+    { image: 'tamba-zing-zang', label: 'Tamba Zing & Zang', alt: 'A Tamba Zing & Zang bottle with lemon and lime', width: 672, height: 840 },
+    { image: 'tamba-peachy-dilla', label: 'Tamba Peachy & Dilla', alt: 'A Tamba Peachy & Dilla bottle with peaches and granadilla', width: 672, height: 840 },
+    { image: 'tamba-captain-pine', label: 'Tamba Captain Pine', alt: 'A Tamba Captain Pine bottle with pineapple and ice', width: 672, height: 840 },
+    { image: 'peach', label: 'Peach & Granadilla', alt: 'Peach and granadilla syrup beside a glass of the prepared drink', width: 693, height: 840 },
+    { image: 'grape', label: 'Grape syrup', alt: 'A person holding a bottle of Harvest Acres grape syrup', width: 737, height: 840 },
+    { image: 'breakfast', label: 'Family breakfast', alt: 'A family sharing breakfast with Harvest Acres syrups', width: 840, height: 840 },
+    { image: 'gathering', label: 'Pineapple at the table', alt: 'An outdoor family gathering with pineapple syrup and glasses of juice', width: 708, height: 680 },
   ];
   heroSlideIndex = 0;
   heroPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,14 +68,14 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     },
     {
       icon: 'droplets',
-      title: '2L Fruit Cordials',
-      description: 'Bold, fruit-forward cordials perfect for sharing — rich flavour in every pour.',
-      highlights: ['Grape', 'Lemon & Lime', 'Peach & Granadilla', 'Pineapple', '2 Litre'],
+      title: '2 L Concentrated Syrups',
+      description: 'Four fruit-flavoured syrups for family meals, gatherings, and hospitality.',
+      highlights: ['Grape', 'Lemon & Lime', 'Peach & Granadilla', 'Pineapple', '2 L'],
     },
     {
       icon: 'sparkles',
       title: 'Tamba Ready-to-Drink',
-      description: 'Fun, character-led 300ml juices — grab-and-go refreshment with real fruit taste.',
+      description: 'Four fruit-inspired Tamba flavours in 300 mL and 500 mL bottles.',
       highlights: ['Gogo Grape', 'Captain Pine', 'Zing & Zang', 'Peachy & Dilla'],
     },
   ];
@@ -119,12 +112,17 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       if (this.heroPlaying && !this.heroHovered && !document.hidden) {
         this.advanceHeroSlide(1);
       }
-    }, 6000);
+    }, 4200);
   }
 
   selectHeroSlide(direction: number): void {
     this.heroPlaying = false;
     this.advanceHeroSlide(direction);
+  }
+
+  showHeroSlide(index: number): void {
+    this.heroPlaying = false;
+    this.heroSlideIndex = index;
   }
 
   private advanceHeroSlide(direction: number): void {

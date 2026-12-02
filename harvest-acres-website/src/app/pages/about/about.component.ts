@@ -121,7 +121,7 @@ export class AboutComponent implements AfterViewInit, OnDestroy {
     {
       icon: 'map-pin',
       title: 'Headquarters',
-      detail: '55 Lawley Drive, Belvedere, Harare',
+      detail: 'No. 1 Martin Drive, Msasa, Harare, Zimbabwe',
     },
     {
       icon: 'factory',

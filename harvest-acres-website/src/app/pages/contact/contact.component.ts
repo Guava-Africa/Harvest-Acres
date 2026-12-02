@@ -21,10 +21,10 @@ export class ContactComponent {
   readonly contactDetails = {
     email: 'info@harvestacres.africa',
     phones: [
-      { display: '+263 242-257156', href: 'tel:+263242257156' },
-      { display: '+263 242-2571571', href: 'tel:+2632422571571' },
+      { display: '+263 242 257 156', href: 'tel:+263242257156' },
+      { display: '+263 713 751 815', href: 'tel:+263713751815' },
     ],
-    addressLines: ['55 Lawley Drive', 'Belvedere, Harare'],
+    addressLines: ['No. 1 Martin Drive, Msasa', 'Harare, Zimbabwe'],
   };
 
   readonly inquiryTypes = [

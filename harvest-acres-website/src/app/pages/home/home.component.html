@@ -31,27 +31,42 @@
          aria-label="Featured Harvest Acres products"
          (mouseenter)="heroHovered = true"
          (mouseleave)="heroHovered = false">
-      <div class="hero-visual-wrap" [attr.aria-live]="heroPlaying ? 'off' : 'polite'">
-        @for (slide of heroSlides; track slide.src; let i = $index) {
-          <img
-            [src]="slide.src"
-            [alt]="slide.alt"
-            [attr.aria-hidden]="i !== heroSlideIndex ? 'true' : null"
-            [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
-            class="hero-split-img"
-            [class.hero-split-img--active]="i === heroSlideIndex"
-            [width]="slide.width"
-            [height]="slide.height"
-          />
+      <div class="hero-visual-wrap"
+           [class.hero-visual-wrap--playing]="heroPlaying && !heroHovered"
+           [attr.aria-live]="heroPlaying ? 'off' : 'polite'">
+        <div class="hero-visual-glow" aria-hidden="true"></div>
+        @for (slide of heroSlides; track slide.image; let i = $index) {
+          <figure class="hero-slide"
+                  [class.hero-slide--active]="i === heroSlideIndex"
+                  [attr.aria-hidden]="i !== heroSlideIndex ? 'true' : null">
+            <img
+              [src]="'/Images/hero/' + slide.image + '.webp'"
+              [alt]="slide.alt"
+              [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+              class="hero-split-img"
+              [width]="slide.width"
+              [height]="slide.height"
+            />
+            <figcaption>{{ slide.label }}</figcaption>
+          </figure>
         }
       </div>
       <div class="hero-carousel-controls">
+        <button type="button" aria-label="Previous slide" (click)="selectHeroSlide(-1)">‹</button>
         <button type="button" (click)="heroPlaying = !heroPlaying">
           {{ heroPlaying ? 'Pause' : 'Play' }}
         </button>
-        <button type="button" aria-label="Previous slide" (click)="selectHeroSlide(-1)">‹</button>
-        <span aria-hidden="true">{{ heroSlideIndex + 1 }} / {{ heroSlides.length }}</span>
         <button type="button" aria-label="Next slide" (click)="selectHeroSlide(1)">›</button>
+      </div>
+      <div class="hero-thumbnails" role="group" aria-label="Choose a featured picture">
+        @for (slide of heroSlides; track slide.image; let i = $index) {
+          <button type="button"
+                  [attr.aria-label]="'Show ' + slide.label"
+                  [attr.aria-current]="i === heroSlideIndex ? 'true' : null"
+                  (click)="showHeroSlide(i)">
+            <img [src]="'/Images/hero/' + slide.image + '-thumb.webp'" alt="" />
+          </button>
+        }
       </div>
     </div>
 

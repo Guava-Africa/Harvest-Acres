@@ -46,14 +46,14 @@ export class ServicesComponent implements AfterViewInit, OnDestroy {
     },
     {
       icon: 'droplets',
-      title: '2L Fruit Cordials',
+      title: '2 L Concentrated Syrups',
       description:
-        'Bold, fruit-forward cordials in family-size 2 litre bottles — perfect for sharing at home, events, and hospitality.',
+        'Four fruit-flavoured concentrates in 2 L bottles for households, hospitality, and food service.',
       details: [
         'Made with real fruit concentrates and natural flavouring.',
         'Free from artificial colours and preservatives — simply dilute to taste.',
       ],
-      highlights: ['2 Litre'],
+      highlights: ['2 L'],
       flavours: [
         { name: 'Grape', image: '/Images/cordial-grape.png' },
         { name: 'Lemon & Lime', image: '/Images/cordial-lemon-lime.png' },
@@ -65,12 +65,12 @@ export class ServicesComponent implements AfterViewInit, OnDestroy {
       icon: 'sparkles',
       title: 'Tamba Ready-to-Drink',
       description:
-        'Character-led 300ml fruit juices — grab-and-go refreshment with vibrant flavours kids and families love.',
+        'Four character-led, fruit-inspired beverages for lunchboxes, picnics, and refreshment on the go.',
       details: [
-        'Blended with fruit juices and naturally inspired ingredients.',
-        'No artificial additives — just real fruit taste in every sip.',
+        'Each flavour has its own character and colourful packaging.',
+        'Available ready to drink in 300 mL and 500 mL bottles.',
       ],
-      highlights: ['300ml'],
+      highlights: ['300 mL', '500 mL'],
       flavours: [
         { name: 'Gogo Grape', image: '/Images/tamba-gogo-grape.jpg' },
         { name: 'Zing & Zang', image: '/Images/tamba-zing-zang.jpg' },
